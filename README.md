@@ -141,3 +141,362 @@ DHCP can be implemented on networks ranging in size from [residential networks]
 DHCP services exist for networks running [Internet Protocol version 4](https://en.wikipedia.org/wiki/Internet_Protocol_version_4) (IPv4), as well as version 6 ([IPv6](https://en.wikipedia.org/wiki/IPv6)). The IPv6 version of the DHCP protocol is commonly called [DHCPv6](https://en.wikipedia.org/wiki/DHCPv6).
 
 ![DHCP](./diagrams/DHCP.png)
+
+---
+
+**OSI Model**
+
+The OSI Model is a logical and conceptual model that defines network communication used by systems open to interconnection and communication with other systems. The Open System Interconnection (OSI Model) also defines a logical network and effectively describes computer packet transfer by using various layers of protocols.
+
+The OSI Model can be seen as a universal language for computer networking. It's based on the concept of splitting up a communication system into seven abstract layers, each one stacked upon the last.
+
+**Why does the OSI model matter?**
+
+The Open System Interconnection (OSI) model has defined the common terminology used in networking discussions and documentation. This allows us to take a very complex communications process apart and evaluate its components.
+
+While this model is not directly implemented in the TCP/IP networks that are most common today, it can still help us do so much more, such as:
+
+- Make troubleshooting easier and help identify threats across the entire stack.
+- Encourage hardware manufacturers to create networking products that can communicate with each other over the network.
+- Essential for developing a security-first mindset.
+- Separate a complex function into simpler components.
+
+**Layers**
+
+The seven abstraction layers of the OSI model can be defined as follows, from top to bottom:
+
+![osiModel](./diagrams/osiModel.png)
+
+**Application**
+
+This is the only layer that directly interacts with data from the user. Software applications like web browsers and email clients rely on the application layer to initiate communication. But it should be made clear that client software applications are not part of the application layer, rather the application layer is responsible for the protocols and data manipulation that the software relies on to present meaningful data to the user. Application layer protocols include HTTP as well as SMTP.
+
+**Presentation**
+
+The presentation layer is also called the Translation layer. The data from the application layer is extracted here and manipulated as per the required format to transmit over the network. The functions of the presentation layer are translation, encryption/decryption, and compression.
+
+**Session**
+
+This is the layer responsible for opening and closing communication between the two devices. The time between when the communication is opened and closed is known as the session. The session layer ensures that the session stays open long enough to transfer all the data being exchanged, and then promptly closes the session in order to avoid wasting resources. The session layer also synchronizes data transfer with checkpoints.
+
+**Transport**
+
+The transport layer (also known as layer 4) is responsible for end-to-end communication between the two devices. This includes taking data from the session layer and breaking it up into chunks called segments before sending it to the Network layer (layer 3). It is also responsible for reassembling the segments on the receiving device into data the session layer can consume.
+
+**Network**
+
+The network layer is responsible for facilitating data transfer between two different networks. The network layer breaks up segments from the transport layer into smaller units, called packets, on the sender's device, and reassembles these packets on the receiving device. The network layer also finds the best physical path for the data to reach its destination this is known as routing. If the two devices communicating are on the same network, then the network layer is unnecessary.
+
+**Data Link**
+
+The data link layer is very similar to the network layer, except the data link layer facilitates data transfer between two devices on the same network. The data link layer takes packets from the network layer and breaks them into smaller pieces called frames.
+
+**Physical**
+
+This layer includes the physical equipment involved in the data transfer, such as the cables and switches. This is also the layer where the data gets converted into a bit stream, which is a string of 1s and 0s. The physical layer of both devices must also agree on a signal convention so that the 1s can be distinguished from the 0s on both devices.
+
+![osiModel](./diagrams/osiModel2.png)
+![osiModel](./diagrams/osiModelArch.png)
+
+**TCP and UDP**
+
+**TCP**
+
+Transmission Control Protocol (TCP) is connection-oriented, meaning once a connection has been established, data can be transmitted in both directions. TCP has built-in systems to check for errors and to guarantee data will be delivered in the order it was sent, making it the perfect protocol for transferring information like still images, data files, and web pages.
+
+But while TCP is instinctively reliable, its feedback mechanisms also result in a larger overhead, translating to greater use of the available bandwidth on the network.
+
+**UDP**
+
+User Datagram Protocol (UDP) is a simpler, connectionless internet protocol in which error-checking and recovery services are not required. With UDP, there is no overhead for opening a connection, maintaining a connection, or terminating a connection. Data is continuously sent to the recipient, whether or not they receive it.
+
+It is largely preferred for real-time communications like broadcast or multicast network transmission. We should use UDP over TCP when we need the lowest latency and late data is worse than the loss of data.
+
+**CP vs UDP**
+
+TCP is a connection-oriented protocol, whereas UDP is a connectionless protocol. A key difference between TCP and UDP is speed, as TCP is comparatively slower than UDP. Overall, UDP is a much faster, simpler, and more efficient protocol, however, retransmission of lost data packets is only possible with TCP.
+
+TCP provides ordered delivery of data from user to server (and vice versa), whereas UDP is not dedicated to end-to-end communications, nor does it check the readiness of the receiver.
+
+| **Feature** | **TCP** | **UDP** |
+| --- | --- | --- |
+| Connection | Requires an established connection | Connectionless protocol |
+| Guaranteed delivery | Can guarantee delivery of data | Cannot guarantee delivery of data |
+| Re-transmission | Re-transmission of lost packets is possible | No re-transmission of lost packets |
+| Speed | Slower than UDP | Faster than TCP |
+| Broadcasting | Does not support broadcasting | Supports broadcasting |
+| Use cases | HTTPS, HTTP, SMTP, POP, FTP, etc | Video streaming, DNS, VoIP, etc |
+
+*lil note:* **TCP is reliable, connection-oriented, and ensures data arrives in order via acknowledgments and retransmission. UDP is connectionless, prioritizing speed over reliability by sending data without guaranteeing delivery or ordering**
+
+![tcp VS udp](./diagrams/tcpVSudp.png)
+
+---
+
+**Domain Name System (DNS)**
+
+The Domain Name System (DNS) is **the internet’s phonebook**. It translates human-readable domain names (like `example.com`) into machine-readable numerical IP addresses (like `192.0.2.1`), allowing users to connect to websites without memorizing complex numbers. 
+
+![DNS](./diagrams/DNS.png)
+
+DNS lookup involves the following eight steps:
+
+1. A client types example.com into a web browser, the query travels to the internet and is received by a DNS resolver.
+2. The resolver then recursively queries a DNS root nameserver.
+3. The root server responds to the resolver with the address of a Top-Level Domain (TLD).
+4. The resolver then makes a request to the `.com` TLD.
+5. The TLD server then responds with the IP address of the domain's nameserver, example.com.
+6. Lastly, the recursive resolver sends a query to the domain's nameserver.
+7. The IP address for example.com is then returned to the resolver from the nameserver.
+8. The DNS resolver then responds to the web browser with the IP address of the domain requested initially.
+
+Once the IP address has been resolved, the client should be able to request content from the resolved IP address. For example, the resolved IP may return a webpage to be rendered in the browser.
+
+**Server types**
+
+Now, let's look at the four key groups of servers that make up the DNS infrastructure.
+
+**DNS Resolver**
+
+A DNS resolver (also known as a DNS recursive resolver) is the first stop in a DNS query. The recursive resolver acts as a middleman between a client and a DNS nameserver. After receiving a DNS query from a web client, a recursive resolver will either respond with cached data, or send a request to a root nameserver, followed by another request to a TLD nameserver, and then one last request to an authoritative nameserver. After receiving a response from the authoritative nameserver containing the requested IP address, the recursive resolver then sends a response to the client.
+
+**DNS root server**
+
+A root server accepts a recursive resolver's query which includes a domain name, and the root nameserver responds by directing the recursive resolver to a TLD nameserver, based on the extension of that domain (`.com`, `.net`, `.org`, etc.). The root nameservers are overseen by a nonprofit called the Internet Corporation for Assigned Names and Numbers (ICANN).
+
+There are 13 DNS root nameservers known to every recursive resolver. Note that while there are 13 root nameservers, that doesn't mean that there are only 13 machines in the root nameserver system. There are 13 types of root nameservers, but there are multiple copies of each one all over the world, which use Anycast routing to provide speedy responses.
+
+**TLD nameserver**
+
+A TLD nameserver maintains information for all the domain names that share a common domain extension, such as `.com`, `.net`, or whatever comes after the last dot in a URL.
+
+Management of TLD nameservers is handled by the Internet Assigned Numbers Authority (IANA), which is a branch of ICANN. The IANA breaks up the TLD servers into two main groups:
+
+- **Generic top-level domains**: These are domains like `.com`, `.org`, `.net`, `.edu`, and `.gov`.
+- **Country code top-level domains**: These include any domains that are specific to a country or state. Examples include `.uk`, `.us`, `.ru`, and `.jp`.
+
+**Authoritative DNS server**
+
+The authoritative nameserver is usually the resolver's last step in the journey for an IP address. The authoritative nameserver contains information specific to the domain name it serves (e.g. google.com) and it can provide a recursive resolver with the IP address of that server found in the DNS A record, or if the domain has a CNAME record (alias) it will provide the recursive resolver with an alias domain, at which point the recursive resolver will have to perform a whole new DNS lookup to procure a record from an authoritative nameserver (often an A record containing an IP address). If it cannot find the domain, returns the NXDOMAIN message.
+
+**Query Types**
+
+There are three types of queries in a DNS system:
+
+**Recursive**
+
+In a recursive query, a DNS client requires that a DNS server (typically a DNS recursive resolver) will respond to the client with either the requested resource record or an error message if the resolver can't find the record.
+
+**Iterative**
+
+In an iterative query, a DNS client provides a hostname, and the DNS Resolver returns the best answer it can. If the DNS resolver has the relevant DNS records in its cache, it returns them. If not, it refers the DNS client to the Root Server or another Authoritative Name Server that is nearest to the required DNS zone. The DNS client must then repeat the query directly against the DNS server it was referred.
+
+**Non-recursive**
+
+A non-recursive query is a query in which the DNS Resolver already knows the answer. It either immediately returns a DNS record because it already stores it in a local cache, or queries a DNS Name Server which is authoritative for the record, meaning it definitely holds the correct IP for that hostname. In both cases, there is no need for additional rounds of queries (like in recursive or iterative queries). Rather, a response is immediately returned to the client.
+
+---
+
+**Subdomains**
+
+A subdomain is an additional part of our main domain name. It is commonly used to logically separate a website into sections. We can create multiple subdomains or child domains on the main domain.
+
+For example, `blog.example.com` where `blog` is the subdomain, `example` is the primary domain and `.com` is the top-level domain (TLD). Similar examples can be `support.example.com` or `careers.example.com`.
+
+**Subdomain vs. Subdirectory**
+
+• **Subdomain (`blog.example.com`):** Treated by search engines as a largely separate website. It requires its own technical setup, CMS, or hosting environment.
+• **Subdirectory (`://example.com`):** A folder on the same main website. It shares the same hosting, technical setup, and domain authority
+
+**DNS Zones**
+
+A DNS zone is a distinct part of the domain namespace which is delegated to a legal entity like a person, organization, or company, who is responsible for maintaining the DNS zone. A DNS zone is also an administrative function, allowing for granular control of DNS components, such as authoritative name servers - its basically where u configure your domain settings.
+
+**DNS Caching**
+
+A DNS cache (sometimes called a DNS resolver cache) is a temporary database, maintained by a computer's operating system, that contains records of all the recent visits and attempted visits to websites and other internet domains. In other words, a DNS cache is just a memory of recent DNS lookups that our computer can quickly refer to when it's trying to figure out how to load a website.
+
+The Domain Name System implements a time-to-live (TTL) on every DNS record. TTL specifies the number of seconds the record can be cached by a DNS client or server. When the record is stored in a cache, whatever TTL value came with it gets stored as well. The server continues to update the TTL of the record stored in the cache, counting down every second. When it hits zero, the record is deleted or purged from the cache. At that point, if a query for that record is received, the DNS server has to start the resolution process.
+
+When you type a website address into your browser, your system checks for the corresponding IP address in several locations to save time and bandwidth:
+
+1. **Browser Cache:** The first layer checks your web browser (e.g., Chrome or Firefox).
+2. **Operating System Cache:** If not found in the browser, your device's operating system checks its local cache.
+3. **Resolver/ISP Cache:** If still not found, it goes to your Internet Service Provider (ISP) or a third-party recursive DNS server (like Google Public DNS or Cloudflare).
+
+**Key Concepts**
+
+• **Time-To-Live (TTL):** This is the time limit (measured in seconds) set by a domain administrator that dictates how long a record can be stored in a cache. Once the TTL expires, your system must fetch a fresh record. [1]
+• **Flushing/Clearing:** Clearing your DNS cache forces your computer to fetch fresh records instead of relying on outdated ones. This is commonly used to resolve website errors, fix connection issues, or protect privacy
+
+---
+
+**Load Balancing**
+
+Load balancing is **the process of distributing network or computing traffic across multiple servers**. Acting as a "traffic cop", it ensures no single machine becomes overwhelmed, which prevents crashes, reduces latency, and provides high availability if a server fails
+
+![Load Balancing](./diagrams/loadBalancing.png)
+
+**But why?**
+
+Modern high-traffic websites must serve hundreds of thousands, if not millions, of concurrent requests from users or clients. To cost-effectively scale to meet these high volumes, modern computing best practice generally requires adding more servers.
+
+A load balancer can sit in front of the servers and route client requests across all servers capable of fulfilling those requests in a manner that maximizes speed and capacity utilization. This ensures that no single server is overworked, which could degrade performance. If a single server goes down, the load balancer redirects traffic to the remaining online servers. When a new server is added to the server group, the load balancer automatically starts sending requests to it.
+
+**Workload distribution**
+
+This is the core functionality provided by a load balancer and has several common variations:
+
+- **Host-based**: Distributes requests based on the requested hostname.
+- **Path-based**: Using the entire URL to distribute requests as opposed to just the hostname.
+- **Content-based**: Inspects the message content of a request. This allows distribution based on content such as the value of a parameter.
+
+**Layers**
+
+Generally speaking, load balancers operate at one of the two levels:
+
+**Network layer**
+
+This is the load balancer that works at the network's transport layer, also known as layer 4. This performs routing based on networking information such as IP addresses and is not able to perform content-based routing. These are often dedicated hardware devices that can operate at high speed.
+
+**Application layer**
+
+This is the load balancer that operates at the application layer, also known as layer 7. Load balancers can read requests in their entirety and perform content-based routing. This allows the management of load based on a full understanding of traffic.
+
+**Types**
+
+Let's look at different types of load balancers:
+
+**Software**
+
+Software load balancers usually are easier to deploy than hardware versions. They also tend to be more cost-effective and flexible, and they are used in conjunction with software development environments. The software approach gives us the flexibility of configuring the load balancer to our environment's specific needs. The boost in flexibility may come at the cost of having to do more work to set up the load balancer. Compared to hardware versions, which offer more of a closed-box approach, software balancers give us more freedom to make changes and upgrades.
+
+Software load balancers are widely used and are available either as installable solutions that require configuration and management or as a managed cloud service.
+
+**Hardware**
+
+As the name implies, a hardware load balancer relies on physical, on-premises hardware to distribute application and network traffic. These devices can handle a large volume of traffic but often carry a hefty price tag and are fairly limited in terms of flexibility.
+
+Hardware load balancers include proprietary firmware that requires maintenance and updates as new versions, and security patches are released.
+
+**DNS**
+
+DNS load balancing is the practice of configuring a domain in the Domain Name System (DNS) such that client requests to the domain are distributed across a group of server machines.
+
+Unfortunately, DNS load balancing has inherent problems limiting its reliability and efficiency. Most significantly, DNS does not check for server and network outages, or errors. It always returns the same set of IP addresses for a domain even if servers are down or inaccessible.
+
+**Routing Algorithms in load balancers**
+
+Now, let's discuss commonly used routing algorithms:
+
+- **Round-robin**: Requests are distributed to application servers in rotation.
+- **Weighted Round-robin**: Builds on the simple Round-robin technique to account for differing server characteristics such as compute and traffic handling capacity using weights that can be assigned via DNS records by the administrator.
+- **Least Connections**: A new request is sent to the server with the fewest current connections to clients. The relative computing capacity of each server is factored into determining which one has the least connections.
+- **Least Response Time**: Sends requests to the server selected by a formula that combines the fastest response time and fewest active connections.
+- **Least Bandwidth**: This method measures traffic in megabits per second (Mbps), sending client requests to the server with the least Mbps of traffic.
+- **Hashing**: Distributes requests based on a key we define, such as the client IP address or the request URL.
+
+**Advantages**
+
+Load balancing also plays a key role in preventing downtime, other advantages of load balancing include the following:
+
+- Scalability
+- Redundancy
+- Flexibility
+- Efficiency
+
+**Features**
+
+Here are some commonly desired features of load balancers:
+
+- **Autoscaling**: Starting up and shutting down resources in response to demand conditions.
+- **Sticky sessions**: The ability to assign the same user or device to the same resource in order to maintain the session state on the resource.
+- **Healthchecks**: The ability to determine if a resource is down or performing poorly in order to remove the resource from the load balancing pool.
+- **Persistence connections**: Allowing a server to open a persistent connection with a client such as a WebSocket.
+- **Encryption**: Handling encrypted connections such as TLS and SSL.
+- **Certificates**: Presenting certificates to a client and authentication of client certificates.
+- **Compression**: Compression of responses.
+- **Caching**: An application-layer load balancer may offer the ability to cache responses.
+- **Logging**: Logging of request and response metadata can serve as an important audit trail or source for analytics data.
+- **Request tracing**: Assigning each request a unique id for the purposes of logging, monitoring, and troubleshooting.
+- **Redirects**: The ability to redirect an incoming request based on factors such as the requested path.
+- **Fixed response**: Returning a static response for a request such as an error message.
+
+**Examples**
+
+Following are some of the load balancing solutions commonly used in the industry:
+
+- Amazon Elastic Load Balancing
+- Azure Load Balancing
+- GCP Load Balancing
+- DigitalOcean Load Balancer
+- Nginx
+- HAProxy
+
+---
+
+**Clustering**
+
+At a high level, a computer cluster is a group of two or more computers, or nodes, that run in parallel to achieve a common goal. This allows workloads consisting of a high number of individual, parallelizable tasks to be distributed among the nodes in the cluster. As a result, these tasks can leverage the combined memory and processing power of each computer to increase overall performance.
+
+To build a computer cluster, the individual nodes should be connected to a network to enable internode communication. The software can then be used to join the nodes together and form a cluster. It may have a shared storage device and/or local storage on each node.
+
+
+**Types**
+
+Computer clusters can generally be categorized into three types:
+
+- Highly available or fail-over
+- Load balancing
+- High-performance computing
+
+**Configurations**
+
+The two most commonly used high availability (HA) clustering configurations are active-active and active-passive.
+
+**Active-Active**
+
+![Active-Active](./diagrams/activeActive.png)
+
+An active-active cluster is typically made up of at least two nodes, both actively running the same kind of service simultaneously. The main purpose of an active-active cluster is to achieve load balancing. A load balancer distributes workloads across all nodes to prevent any single node from getting overloaded. Because there are more nodes available to serve, there will also be an improvement in throughput and response times.
+
+**Active-Passive**
+
+![Active-Passive](./diagrams/activePassive.png)
+
+Like the active-active cluster configuration, an active-passive cluster also consists of at least two nodes. However, as the name *active-passive* implies, not all nodes are going to be active. For example, in the case of two nodes, if the first node is already active, then the second node must be passive or on standby.
+
+**Advantages**
+
+Four key advantages of cluster computing are as follows:
+
+- High availability
+- Scalability
+- Performance
+- Cost-effective
+
+**Load balancing vs Clustering**
+
+Load balancing shares some common traits with clustering, but they are different processes. Clustering provides redundancy and boosts capacity and availability. Servers in a cluster are aware of each other and work together toward a common purpose. But with load balancing, servers are not aware of each other. Instead, they react to the requests they receive from the load balancer.
+
+We can employ load balancing in conjunction with clustering, but it also is applicable in cases involving independent servers that share a common purpose such as to run a website, business application, web service, or some other IT resource.
+
+**Challenges**
+
+The most obvious challenge clustering presents is the increased complexity of installation and maintenance. An operating system, the application, and its dependencies must each be installed and updated on every node.
+
+This becomes even more complicated if the nodes in the cluster are not homogeneous. Resource utilization for each node must also be closely monitored, and logs should be aggregated to ensure that the software is behaving correctly.
+
+Additionally, storage becomes more difficult to manage, a shared storage device must prevent nodes from overwriting one another and distributed data stores have to be kept in sync.
+
+**Examples**
+
+Clustering is commonly used in the industry, and often many technologies offer some sort of clustering mode. For example:
+
+- Containers (e.g. Kubernetes, Amazon ECS)
+    - a group of node machines (physical or virtual) working together to run, scale, and manage containerized applications as a single system
+- Databases (e.g. Cassandra, MongoDB)
+- Cache (e.g. Redis)
+    - **Redis Cluster** is **a distributed implementation of Redis that automatically shards data across multiple nodes to provide horizontal scaling, high performance, and fault tolerance**
+
+---
