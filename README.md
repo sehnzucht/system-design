@@ -497,6 +497,6 @@ Clustering is commonly used in the industry, and often many technologies offer s
     - a group of node machines (physical or virtual) working together to run, scale, and manage containerized applications as a single system
 - Databases (e.g. Cassandra, MongoDB)
 - Cache (e.g. Redis)
-    - **Redis Cluster** is **a distributed implementation of Redis that automatically shards data across multiple nodes to provide horizontal scaling, high performance, and fault tolerance**
+    - Redis Cluster** is **a distributed implementation of Redis that automatically shards data across multiple nodes to provide horizontal scaling, high performance, and fault tolerance
 
 ---
