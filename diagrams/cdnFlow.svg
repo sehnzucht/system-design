@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="900" height="260" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0f172a">
+    <rect x="35" y="95" width="150" height="70" rx="12" fill="#dbeafe" stroke="#2563eb"/><text x="110" y="137" font-size="20">User</text>
+    <rect x="285" y="80" width="210" height="100" rx="12" fill="#dcfce7" stroke="#16a34a"/><text x="390" y="120" font-size="20">Nearby CDN edge</text><text x="390" y="148" font-size="15">cached content</text>
+    <rect x="665" y="95" width="190" height="70" rx="12" fill="#ffedd5" stroke="#ea580c"/><text x="760" y="137" font-size="20">Origin server</text>
+    <text x="220" y="86" font-size="14">request</text><text x="220" y="190" font-size="14">content</text>
+    <text x="580" y="68" font-size="14">cache miss: fetch</text><text x="580" y="206" font-size="14">cache response</text>
+  </g>
+  <path d="M185 115 L280 115" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/><path d="M285 150 L190 150" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M495 105 L660 105" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/><path d="M665 155 L500 155" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

@@ -544,3 +544,44 @@ A distributed cache runs across multiple machines and gives application servers 
 Caching works best when data is requested repeatedly and is expensive to fetch or calculate. It is less useful when requests rarely repeat or the data changes so often that cached copies quickly become outdated. A cache is usually temporary storage, so the database or another durable store should remain the source of truth.
 
 ---
+
+**Content Delivery Network (CDN)**
+
+A content delivery network (CDN) is a geographically distributed group of servers that delivers content from locations closer to users. CDNs commonly cache static files like images, videos, JavaScript, CSS, and some HTML. Because the content travels a shorter distance, it can reach users with lower latency. The CDN can also reduce the amount of traffic the origin server has to handle.
+
+![CDN request flow](./diagrams/cdnFlow.svg)
+
+When a user requests a file, the nearby CDN edge server checks its cache. If the file is there, the edge server returns it. If it is not there, the CDN fetches it from the origin server, returns it to the user, and may keep a copy for later requests.
+
+**Push and pull CDNs**
+
+- **Push CDN**: The content owner uploads files to the CDN when they change. This gives the owner control over what gets stored, but requires managing uploads.
+- **Pull CDN**: The CDN fetches a file from the origin when a user requests a file that is not already cached. This is easier to manage, but the first request for a file has to wait for the origin.
+
+CDNs are useful when many users request the same content from different locations. They can cost more and cached files can become stale, so the system needs a way to refresh or remove old copies.
+
+Examples include Cloudflare, Fastly, Amazon CloudFront, and Google Cloud CDN.
+
+---
+
+**Proxy**
+
+A proxy is software or hardware that sits between a client and a server. It receives requests and relays them to the other side. Depending on its role, a proxy can filter or log requests, hide the client or server address, cache responses, or route traffic.
+
+![Forward and reverse proxy](./diagrams/proxyTypes.svg)
+
+**Forward proxy**
+
+A forward proxy sits in front of clients and makes requests to websites on their behalf. The website talks to the proxy, rather than directly to the client. Organizations can use one to apply browsing rules, and it can also hide the client's address from the website. It does not automatically block every direct connection; clients need to be configured to use it.
+
+**Reverse proxy**
+
+A reverse proxy sits in front of one or more application servers. Clients send requests to the proxy, which then forwards them to an appropriate server. This keeps the origin servers from being directly exposed to clients and can provide filtering, TLS handling, caching, or load balancing. A reverse proxy can help reject unwanted requests when configured with suitable rules; it does not do that automatically just by being a proxy.
+
+**Load balancer vs reverse proxy**
+
+A reverse proxy can work in front of one server or many. A load balancer's main job is to distribute requests across multiple servers. A reverse proxy can also perform load balancing, so the two roles can be provided by the same component.
+
+Examples of proxy software include Nginx, HAProxy, Traefik, and Envoy.
+
+---

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390">
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+  <rect width="900" height="390" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="450" y="35" font-size="22" font-weight="bold">Forward proxy: represents clients</text>
+    <rect x="40" y="60" width="150" height="60" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="115" y="97" font-size="18">Client</text>
+    <rect x="345" y="60" width="210" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="450" y="97" font-size="18">Forward proxy</text>
+    <rect x="710" y="60" width="150" height="60" rx="10" fill="#ffedd5" stroke="#ea580c"/><text x="785" y="97" font-size="18">Website</text>
+    <text x="450" y="166" font-size="22" font-weight="bold">Reverse proxy: represents servers</text>
+    <rect x="40" y="195" width="150" height="60" rx="10" fill="#dbeafe" stroke="#2563eb"/><text x="115" y="232" font-size="18">Client</text>
+    <rect x="345" y="195" width="210" height="60" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="450" y="232" font-size="18">Reverse proxy</text>
+    <rect x="710" y="185" width="150" height="45" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="785" y="214" font-size="17">App server A</text>
+    <rect x="710" y="240" width="150" height="45" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="785" y="269" font-size="17">App server B</text>
+    <text x="450" y="335" font-size="15">A proxy relays requests and responses between the two sides.</text>
+  </g>
+  <path d="M190 90 L340 90" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/><path d="M555 90 L705 90" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M190 225 L340 225" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/><path d="M555 225 L705 210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/><path d="M555 225 L705 260" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
