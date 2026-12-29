@@ -500,3 +500,47 @@ Clustering is commonly used in the industry, and often many technologies offer s
     - Redis Cluster** is **a distributed implementation of Redis that automatically shards data across multiple nodes to provide horizontal scaling, high performance, and fault tolerance
 
 ---
+
+**Caching**
+
+A cache is a fast temporary place to keep data that a system expects to need again. Instead of fetching the same data from a slower database every time, the application can check the cache first. This can make responses faster and reduce the amount of work the database has to do.
+
+For example, if lots of users open the same popular page, the application can keep the page data in a cache and serve later requests from there.
+
+**Cache hit and cache miss**
+
+- **Cache hit**: The requested data is already in the cache, so the system can return it quickly.
+- **Cache miss**: The requested data is not in the cache. The system usually gets it from the main data store and may put a copy in the cache for the next request.
+
+**Cache invalidation**
+
+Cached data can become out of date when the original data changes. Cache invalidation is how a system removes or updates an old cached value. A common approach is to give cached data a time-to-live (TTL), which limits how long it can stay in the cache. A shorter TTL keeps data fresher but can cause more requests to reach the database.
+
+**Ways to handle writes**
+
+- **Write-through**: Save the change to both the cache and the database. This keeps the cache current, but writing can take longer.
+- **Write-around**: Save the change to the database and skip the cache. This avoids filling the cache with data that may not be read again, but the next read can be a cache miss.
+- **Write-back**: Save the change to the cache first and update the database later. This can make writes faster, but data may be lost if the cache fails before the database is updated.
+
+**Cache eviction policies**
+
+A cache has limited space, so it needs a rule for choosing what to remove when it fills up:
+
+- **Least Recently Used (LRU)**: Remove the item that has gone the longest without being used.
+- **Least Frequently Used (LFU)**: Remove the item that has been used the fewest times.
+- **First In, First Out (FIFO)**: Remove the item that has been in the cache the longest.
+
+**Distributed cache**
+
+A distributed cache runs across multiple machines and gives application servers shared access to cached data. It can hold more data than one machine's memory and lets many application servers use the same cache. The tradeoff is that the system must handle network delays and keep cached data reasonably consistent.
+
+**Where caching is used**
+
+- Database query results
+- API responses
+- DNS lookups
+- Static files delivered through a CDN
+
+Caching works best when data is requested repeatedly and is expensive to fetch or calculate. It is less useful when requests rarely repeat or the data changes so often that cached copies quickly become outdated. A cache is usually temporary storage, so the database or another durable store should remain the source of truth.
+
+---
