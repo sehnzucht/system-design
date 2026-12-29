@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+  <rect width="900" height="260" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="150" y="45" font-size="22" font-weight="bold">File storage</text>
+    <text x="450" y="45" font-size="22" font-weight="bold">Block storage</text>
+    <text x="750" y="45" font-size="22" font-weight="bold">Object storage</text>
+    <rect x="45" y="80" width="210" height="120" rx="12" fill="#dbeafe" stroke="#2563eb"/><text x="150" y="120" font-size="18">Folders</text><text x="150" y="150" font-size="18">└── files</text><text x="150" y="178" font-size="14">paths and names</text>
+    <rect x="345" y="80" width="210" height="120" rx="12" fill="#dcfce7" stroke="#16a34a"/><rect x="370" y="105" width="45" height="45" fill="#bbf7d0" stroke="#16a34a"/><rect x="427" y="105" width="45" height="45" fill="#bbf7d0" stroke="#16a34a"/><rect x="484" y="105" width="45" height="45" fill="#bbf7d0" stroke="#16a34a"/><text x="450" y="178" font-size="14">fixed-size blocks</text>
+    <rect x="645" y="80" width="210" height="120" rx="12" fill="#ffedd5" stroke="#ea580c"/><rect x="685" y="105" width="130" height="55" rx="8" fill="#fed7aa" stroke="#ea580c"/><text x="750" y="128" font-size="16">object + data</text><text x="750" y="149" font-size="14">+ metadata</text><text x="750" y="180" font-size="14">unique identifier</text>
+  </g>
+</svg>

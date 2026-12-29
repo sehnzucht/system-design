@@ -585,3 +585,114 @@ A reverse proxy can work in front of one server or many. A load balancer's main 
 Examples of proxy software include Nginx, HAProxy, Traefik, and Envoy.
 
 ---
+
+**Scalability**
+
+Scalability describes how well a system can handle changes in demand by adding or removing resources. If more users start making requests, we can add resources to increase capacity. When demand goes down, we can remove resources to reduce cost.
+
+![Vertical and horizontal scaling](./diagrams/scalingTypes.svg)
+
+**Vertical scaling**
+
+Vertical scaling, also called scaling up, means giving an existing machine more resources, such as CPU, memory, or storage. It is usually simpler because the system still runs on the same machine, but that machine has an upper limit and can become a single point of failure.
+
+**Horizontal scaling**
+
+Horizontal scaling, also called scaling out, means adding more machines to share the work. It can provide more capacity and redundancy, but the system needs to distribute requests and coordinate data across the machines.
+
+Scaling can also go down: **scaling down** removes resources from a machine, while **scaling in** removes machines from a group. The right approach depends on the system's workload and how easily it can split work across machines.
+
+---
+
+**Storage**
+
+Storage is how a system keeps data, either temporarily or for the long term. Different storage types organize data in different ways, so the right choice depends on what we store and how we need to access it.
+
+![File, block, and object storage](./diagrams/storageTypes.svg)
+
+**RAID**
+
+RAID (Redundant Array of Independent Disks) combines multiple drives so they can act as one storage setup. Some RAID levels improve performance, some provide redundancy, and some do both. For example, RAID 1 mirrors data across drives so a copy remains if one drive fails. RAID 0 spreads data across drives for speed, but does not provide redundancy.
+
+**File storage**
+
+File storage organizes data into files and folders. We find a file by its path, such as `photos/trip/pic.jpg`. It is familiar and works well when people or applications need a shared folder structure. Examples include a computer's disk or a network file share.
+
+**Block storage**
+
+Block storage splits data into fixed-size blocks and stores them separately. A system can read and write the needed blocks directly, which makes this useful for virtual machine disks and database storage. Examples include Amazon EBS and other cloud volumes.
+
+**Object storage**
+
+Object storage keeps each piece of data as an object with the data itself, metadata, and a unique identifier. It is often used for large amounts of files like photos, videos, backups, and documents. Examples include Amazon S3, Azure Blob Storage, and Google Cloud Storage.
+
+**NAS**
+
+A Network Attached Storage (NAS) device is storage connected to a network so multiple authorized computers can access shared files from it.
+
+The main difference to remember: **file storage uses folders and paths, block storage uses blocks, and object storage uses objects with identifiers and metadata.**
+
+---
+
+**Databases and DBMS**
+
+A database is an organized place where a system stores data so it can be found and updated. A Database Management System (DBMS) is the software that lets applications and people create, read, update, and manage that data. PostgreSQL and MySQL are examples of database systems that include a DBMS.
+
+**Common database terms**
+
+- **Schema**: The structure that describes what data can be stored and how it is organized.
+- **Table**: A collection of related data, arranged in rows and columns.
+- **Column**: One kind of information in a table, such as a name or email address.
+- **Row**: One record in a table, such as one user's information.
+- **Primary key**: A value that uniquely identifies a row.
+- **Foreign key**: A value that links a row to a row in another table.
+
+The DBMS handles operations like querying and updating data. It can also help enforce rules, manage access, create backups, and recover data after a failure.
+
+---
+
+**SQL vs NoSQL databases**
+
+SQL databases are usually relational: they store structured data in tables and use SQL (Structured Query Language) to query and update it. NoSQL is a broad group of database models that do not rely on the traditional relational table structure. The name does not mean that these databases can never support SQL-like queries.
+
+![SQL tables and NoSQL data models](./diagrams/databaseModels.svg)
+
+**SQL databases**
+
+SQL databases are a good fit when data has clear relationships and the system needs queries across those relationships or transactions that update multiple records together. A defined schema helps keep the data organized. Examples include PostgreSQL, MySQL, and MariaDB.
+
+**NoSQL databases**
+
+NoSQL databases offer several ways to organize data. The model is often chosen to match how the application reads and writes its data:
+
+**BASE consistency model**
+
+Some distributed NoSQL systems use a BASE-style approach. BASE stands for **Basically Available, Soft state, Eventual consistency**. The idea is that the database stays available for requests while copies of data across machines may briefly differ. As updates spread, those copies are expected to become consistent.
+
+- **Basically Available**: The system aims to keep responding, even when some parts are having trouble.
+- **Soft state**: Data on different replicas may temporarily be different while updates are still spreading.
+- **Eventual consistency**: If no new updates happen, replicas are expected to converge to the same data over time.
+
+For example, after a user changes a profile photo, one server might show the new photo before another server has received the update. BASE can help distributed systems stay available, but the application needs to account for reads that may briefly return older data. NoSQL databases do not all use BASE, and some support strong consistency and ACID transactions too; check the behavior of the specific database.
+
+- **Key-value**: Stores a value under a key, like `session:123 → session data`. Often used for quick lookups and caching.
+- **Document**: Stores records as flexible documents, often shaped like JSON. Useful when records can have different fields.
+- **Graph**: Stores entities as nodes and their relationships as links. Useful when the relationships are central to the queries, such as social connections.
+- **Wide-column**: Groups data into column families and is designed for large, distributed workloads.
+- **Time-series**: Organizes timestamped data such as metrics, sensor readings, or financial measurements.
+
+Examples include Redis and DynamoDB for key-value use cases, MongoDB for documents, Neo4j for graphs, and Cassandra for wide-column data.
+
+**High-level differences**
+
+| **Area** | **SQL databases** | **NoSQL databases** |
+| --- | --- | --- |
+| Data model | Usually tables with rows and columns | Models include key-value, document, graph, and wide-column |
+| Schema | Usually defined and changed deliberately | Often more flexible, though the application can still enforce a schema |
+| Querying | Uses SQL and commonly supports joins across tables | Query methods vary by database and are often shaped around the chosen data model |
+| Scaling | Often starts by scaling up; can also scale out with the right design | Many are designed to distribute data and scale out across machines |
+| Consistency | Often used when transactions and strong consistency are important | Consistency and transaction guarantees vary by database; some favor availability and eventual consistency |
+
+Neither choice is always better. SQL databases can scale across machines, and many NoSQL databases support schemas or transactions. Choose based on the data, query patterns, consistency needs, and expected workload.
+
+---

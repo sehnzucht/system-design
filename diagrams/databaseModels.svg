@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+  <rect width="900" height="350" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="225" y="42" font-size="24" font-weight="bold">SQL / relational</text>
+    <text x="675" y="42" font-size="24" font-weight="bold">NoSQL / non-relational</text>
+    <rect x="45" y="70" width="360" height="190" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="45" y="70" width="360" height="42" rx="10" fill="#dbeafe"/><path d="M45 112 H405 M45 160 H405 M45 208 H405 M165 70 V260 M285 70 V260" stroke="#94a3b8"/>
+    <text x="105" y="98" font-size="16">id</text><text x="225" y="98" font-size="16">name</text><text x="345" y="98" font-size="16">city</text>
+    <text x="105" y="143" font-size="16">1</text><text x="225" y="143" font-size="16">Mina</text><text x="345" y="143" font-size="16">Amman</text>
+    <text x="105" y="191" font-size="16">2</text><text x="225" y="191" font-size="16">Omar</text><text x="345" y="191" font-size="16">Irbid</text>
+    <text x="225" y="292" font-size="16">tables with rows and columns</text>
+    <rect x="500" y="76" width="350" height="82" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="675" y="108" font-size="18">Document</text><text x="675" y="137" font-size="15">profile: {name, city, ...}</text>
+    <rect x="500" y="178" width="160" height="70" rx="10" fill="#ffedd5" stroke="#ea580c"/><text x="580" y="208" font-size="17">Key → Value</text><text x="580" y="232" font-size="14">session → data</text>
+    <rect x="690" y="178" width="160" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="770" y="208" font-size="17">Graph</text><text x="770" y="232" font-size="14">nodes + links</text>
+    <text x="675" y="292" font-size="16">multiple models for different access patterns</text>
+  </g>
+</svg>
