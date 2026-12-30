@@ -696,3 +696,37 @@ Examples include Redis and DynamoDB for key-value use cases, MongoDB for documen
 Neither choice is always better. SQL databases can scale across machines, and many NoSQL databases support schemas or transactions. Choose based on the data, query patterns, consistency needs, and expected workload.
 
 ---
+
+**Database replication**
+
+Replication copies database changes to other database instances. Keeping multiple copies can improve read capacity and availability, and can help a system recover from a machine failure. Replication adds infrastructure and operational complexity, and replicas can temporarily contain older data.
+
+**Primary-secondary replication**
+
+One primary database accepts writes and sends changes to one or more secondary replicas. The application can direct reads to the secondaries to reduce read load on the primary. If the primary fails, a secondary may be promoted, but writes can be unavailable during failover and recent changes may be missing depending on how replication works.
+
+```text
+Application ── writes ──▶ Primary ── replicated changes ──▶ Secondary replicas
+     └──────────────── reads ──────────────────────────────▶
+```
+
+- **Advantages**: Replicas can serve read traffic, and backups or maintenance can be handled with less load on the primary. A secondary can take over after a primary failure.
+- **Tradeoffs**: All writes go through the primary, which can become a bottleneck. Replicas need extra hardware and monitoring. Replication lag can make a read from a secondary return stale data, and failover can cause downtime or lose writes that had not reached a replica.
+
+**Multi-primary replication**
+
+Two or more primary databases accept writes and replicate changes between one another. This can distribute write traffic and allow writes to continue when one primary is unavailable. It also creates a possibility that different primaries receive conflicting updates to the same data.
+
+- **Advantages**: Applications can read and write through multiple primaries, and another primary may continue serving traffic during a failure.
+- **Tradeoffs**: Conflict detection and resolution add complexity. Strong synchronization can increase write latency; looser synchronization can let replicas disagree temporarily. More write locations generally mean more chances for conflicting changes.
+
+**Synchronous and asynchronous replication**
+
+- **Synchronous**: A write is acknowledged after the required replica or replicas confirm it. This reduces the chance that an acknowledged write is missing after a failure, but adds latency and can make writes fail when replicas are unreachable.
+- **Asynchronous**: The primary acknowledges a write before replicas confirm they have received it. This usually keeps writes faster and available during replica trouble, but a primary failure can lose recent changes and replicas can serve stale data.
+
+Replication is not a substitute for backups. Replicas copy mistakes and deletions as well as valid changes, so databases still need recoverable backups and a tested restore process.
+
+*Further reading: [Database Replication](https://github.com/karanpratapsingh/system-design#database-replication)*
+
+---
